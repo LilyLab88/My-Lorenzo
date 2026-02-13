@@ -21,8 +21,8 @@
             min-height: 100vh;
             background-color: var(--soft-pink);
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            overflow-x: hidden;
             text-align: center;
+            overflow-x: hidden;
         }
 
         #main-card {
@@ -30,7 +30,6 @@
             padding: 2rem;
             border-radius: 20px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            transition: all 0.5s ease;
             max-width: 450px;
             width: 90%;
             z-index: 10;
@@ -54,8 +53,7 @@
             justify-content: center;
             align-items: center;
             gap: 20px;
-            height: 100px;
-            position: relative;
+            min-height: 100px;
         }
 
         .btn {
@@ -72,25 +70,20 @@
             background-color: var(--primary-pink);
             color: white;
             box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
-            z-index: 2;
-        }
-
-        #yesBtn:hover {
-            transform: scale(1.1);
-            background-color: var(--deep-red);
         }
 
         #noBtn {
             background-color: #dee2e6;
             color: #495057;
-            position: absolute;
-            transition: 0.1s ease;
-            padding: 8px 20px;
-            font-size: 0.9rem;
-            white-space: nowrap;
+            padding: 10px 25px;
+            font-size: 1rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s ease;
+            position: relative; /* Starts next to the Yes button */
         }
 
-        /* Letter Styling */
         #letter {
             display: none;
             max-width: 600px;
@@ -101,8 +94,6 @@
             text-align: left;
             line-height: 1.6;
             color: #333;
-            max-height: 85vh;
-            overflow-y: auto;
             margin: 20px;
         }
 
@@ -116,31 +107,21 @@
             display: block;
             margin: 0 auto 20px auto;
         }
-
-        /* Mobile adjustment for the 'No' button jumping */
-        @media (max-width: 600px) {
-            #noBtn {
-                position: fixed; /* Better for mobile screen jumping */
-            }
-        }
     </style>
 </head>
 <body>
 
     <div id="main-card">
         <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMHF1NGw3cWMxYXExamw4Mnd5NzIxZGgxYmoycXRpdnUwcDFoemx3bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/4a5OPdT5FmQnv0mO93/giphy.gif" alt="Love GIF" class="valentine-gif">
-        
-        <h1 id="question">Will you be my Valentine?</h1>
-        
+        <h1>Will you be my Valentine?</h1>
         <div class="buttons">
             <button id="yesBtn" class="btn" onclick="celebrate()">YES</button>
-            <button id="noBtn">No</button>
+            <button id="noBtn" class="btn">No</button>
         </div>
     </div>
 
     <div id="letter">
         <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMHF1NGw3cWMxYXExamw4Mnd5NzIxZGgxYmoycXRpdnUwcDFoemx3bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/4a5OPdT5FmQnv0mO93/giphy.gif" alt="Love GIF" class="mini-gif">
-        
         <div class="letter-text">
             <strong>My love,</strong>
 
@@ -161,13 +142,13 @@
 
     <script>
         const noBtn = document.getElementById('noBtn');
-        const mainCard = document.getElementById('main-card');
-        const letter = document.getElementById('letter');
 
-        // Function to move the "No" button
         function moveButton() {
-            // Calculate random positions, keeping the button within the visible screen
-            const padding = 50;
+            // Once they try to hover/touch, we make it move anywhere on screen
+            noBtn.style.position = 'fixed';
+            
+            // Random position logic
+            const padding = 100;
             const maxX = window.innerWidth - noBtn.offsetWidth - padding;
             const maxY = window.innerHeight - noBtn.offsetHeight - padding;
             
@@ -176,33 +157,29 @@
             
             noBtn.style.left = randomX + 'px';
             noBtn.style.top = randomY + 'px';
-            noBtn.style.position = 'fixed'; // Ensures it can move anywhere on screen
         }
 
-        // Move on hover (desktop)
+        // Desktop hover
         noBtn.addEventListener('mouseover', moveButton);
         
-        // Move on touch (mobile)
+        // Mobile touch (this makes it jump away as soon as they try to tap it)
         noBtn.addEventListener('touchstart', (e) => {
-            e.preventDefault(); // Prevents clicking
+            e.preventDefault();
             moveButton();
         });
 
-        // The Celebration Logic
         function celebrate() {
-            // Confetti effect
             confetti({
                 particleCount: 150,
                 spread: 70,
                 origin: { y: 0.6 },
-                colors: ['#ff4d6d', '#ff758f', '#ffb3c1', '#ffffff']
+                colors: ['#ff4d6d', '#ff758f', '#ffffff']
             });
 
-            // Transition to letter
-            mainCard.style.display = 'none';
-            letter.style.display = 'block';
-            document.body.style.overflow = 'auto'; // Allow scrolling for the letter
+            document.getElementById('main-card').style.display = 'none';
+            document.getElementById('letter').style.display = 'block';
             document.body.style.backgroundColor = '#f8edeb';
+            window.scrollTo(0, 0);
         }
     </script>
 </body>
