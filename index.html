@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --soft-pink: #fff0f3;
+            --deep-red: #c9184a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--soft-pink);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        #main-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.5s ease;
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        .valentine-gif {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            color: var(--deep-red);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            height: 100px;
+            position: relative;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn {
+            background-color: var(--primary-pink);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            z-index: 2;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: var(--deep-red);
+        }
+
+        #noBtn {
+            background-color: #dee2e6;
+            color: #495057;
+            position: absolute;
+            transition: 0.1s ease;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        /* Letter Styling */
+        #letter {
+            display: none;
+            max-width: 600px;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            text-align: left;
+            line-height: 1.6;
+            color: #333;
+            max-height: 85vh;
+            overflow-y: auto;
+            margin: 20px;
+        }
+
+        .letter-text {
+            white-space: pre-line;
+            font-size: 1.1rem;
+        }
+
+        .mini-gif {
+            width: 100px;
+            display: block;
+            margin: 0 auto 20px auto;
+        }
+
+        /* Mobile adjustment for the 'No' button jumping */
+        @media (max-width: 600px) {
+            #noBtn {
+                position: fixed; /* Better for mobile screen jumping */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-card">
+        <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMHF1NGw3cWMxYXExamw4Mnd5NzIxZGgxYmoycXRpdnUwcDFoemx3bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/4a5OPdT5FmQnv0mO93/giphy.gif" alt="Love GIF" class="valentine-gif">
+        
+        <h1 id="question">Will you be my Valentine?</h1>
+        
+        <div class="buttons">
+            <button id="yesBtn" class="btn" onclick="celebrate()">YES</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div id="letter">
+        <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMHF1NGw3cWMxYXExamw4Mnd5NzIxZGgxYmoycXRpdnUwcDFoemx3bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/4a5OPdT5FmQnv0mO93/giphy.gif" alt="Love GIF" class="mini-gif">
+        
+        <div class="letter-text">
+            <strong>My love,</strong>
+
+            I adore you more deeply than I’ve ever known how to adore another human being. Every day, I find myself in quiet awe of who you are. Your gentleness makes me feel safe in a way I didn’t even realize I’d been craving for so long. With you, my body relaxes, my heart softens, and the noise in my mind finally goes quiet.
+
+            Your intelligence never fails to impress me. The way you think, the way you see the world, the way you solve problems—it draws me in again and again. I admire your mind just as much as I admire your heart.
+
+            I know expressing your emotions doesn’t always come easily to you, and I see how hard that can be. That’s why I appreciate every single effort you make, every change you’re willing to try, every step you take toward me. None of that goes unnoticed. None of it is taken for granted. It means more to me than I can ever fully explain.
+
+            For the first time in my life, I feel like I can rest. Like I don’t have to keep running, proving, or bracing myself. With you, I feel ready to settle down, to build, to stay. You are my earth—the stability I’ve always desired (I mean it). You ground me, hold me steady, and somehow still make my whole world feel bigger and safer at the same time.
+
+            I am so proud of you. Proud of the man you are, proud of the man you’re becoming, and endlessly grateful that I get to love you.
+
+            Always,
+            <strong>Love, Your Future Wife</strong>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const mainCard = document.getElementById('main-card');
+        const letter = document.getElementById('letter');
+
+        // Function to move the "No" button
+        function moveButton() {
+            // Calculate random positions, keeping the button within the visible screen
+            const padding = 50;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+            
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.position = 'fixed'; // Ensures it can move anywhere on screen
+        }
+
+        // Move on hover (desktop)
+        noBtn.addEventListener('mouseover', moveButton);
+        
+        // Move on touch (mobile)
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Prevents clicking
+            moveButton();
+        });
+
+        // The Celebration Logic
+        function celebrate() {
+            // Confetti effect
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff4d6d', '#ff758f', '#ffb3c1', '#ffffff']
+            });
+
+            // Transition to letter
+            mainCard.style.display = 'none';
+            letter.style.display = 'block';
+            document.body.style.overflow = 'auto'; // Allow scrolling for the letter
+            document.body.style.backgroundColor = '#f8edeb';
+        }
+    </script>
+</body>
+</html>
